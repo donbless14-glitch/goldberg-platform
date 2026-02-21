@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Your Investment Dashboard</h1>
+
+<p>Email: <span id="email"></span></p>
+<p>Balance: $<span id="balance"></span></p>
+
+<h2>Deposit</h2>
+
+<p>Send Mobile Money To:</p>
+<p><b>Name:</b> AFIA PATRICIA AKOH</p>
+<p><b>Number:</b> +233501916817</p>
+<p><b>Network:</b> TELECEL</p>
+
+<input id="depAmount" placeholder="Amount">
+<button onclick="deposit()">I Have Sent Money</button>
+
+<h2>Withdraw</h2>
+<input id="withAmount" placeholder="Amount">
+<button onclick="withdraw()">Request Withdrawal</button>
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+document.getElementById("email").innerText = user.email;
+document.getElementById("balance").innerText = user.balance;
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

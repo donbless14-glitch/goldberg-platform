@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Admin Panel</h1>
+
+<button onclick="loadUsers()">Load Investors</button>
+
+<div id="users"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

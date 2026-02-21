@@ -1,0 +1,57 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const bodyParser = require("body-parser");
+require("dotenv").config();
+
+const app = express();
+
+app.use(bodyParser.json());
+app.use(express.static("public"));
+
+mongoose.connect(process.env.MONGO_URI);
+
+const User = mongoose.model("User", {
+  email: String,
+  password: String,
+  balance: { type: Number, default: 0 },
+  deposit: { type: Number, default: 0 },
+  withdraw: { type: Number, default: 0 }
+});
+
+app.post("/register", async (req, res) => {
+  const user = new User(req.body);
+  await user.save();
+  res.send("Registered");
+});
+
+app.post("/login", async (req, res) => {
+  const user = await User.findOne(req.body);
+  if (!user) return res.status(401).send("Invalid");
+
+  res.send(user);
+});
+
+app.post("/deposit", async (req, res) => {
+  const { email, amount } = req.body;
+  await User.updateOne({ email }, { $inc: { deposit: amount } });
+  res.send("Deposit request sent");
+});
+
+app.post("/withdraw", async (req, res) => {
+  const { email, amount } = req.body;
+  await User.updateOne({ email }, { $inc: { withdraw: amount } });
+  res.send("Withdraw request sent");
+});
+
+app.post("/admin/update", async (req, res) => {
+  const { email, balance } = req.body;
+  await User.updateOne({ email }, { balance });
+  res.send("Updated");
+});
+
+app.get("/users", async (req, res) => {
+  const users = await User.find();
+  res.send(users);
+});
+
+app.listen(3000, () => console.log("Server running on 3000"));

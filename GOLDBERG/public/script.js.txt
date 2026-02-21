@@ -1,0 +1,90 @@
+async function register() {
+  await fetch("/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: regEmail.value,
+      password: regPass.value
+    })
+  });
+  alert("Registered");
+}
+
+async function login() {
+  const res = await fetch("/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: logEmail.value,
+      password: logPass.value
+    })
+  });
+
+  const data = await res.json();
+  localStorage.setItem("user", JSON.stringify(data));
+  window.location = "dashboard.html";
+}
+
+async function deposit() {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  await fetch("/deposit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: user.email,
+      amount: depAmount.value
+    })
+  });
+
+  alert("Deposit request sent");
+}
+
+async function withdraw() {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  await fetch("/withdraw", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: user.email,
+      amount: withAmount.value
+    })
+  });
+
+  alert("Withdraw request sent");
+}
+
+async function loadUsers() {
+  const res = await fetch("/users");
+  const users = await res.json();
+
+  let html = "";
+
+  users.forEach(u => {
+    html += `
+      <div>
+        ${u.email} — Balance: $${u.balance}
+        <input placeholder="New Balance" id="${u.email}">
+        <button onclick="updateBalance('${u.email}')">Update</button>
+      </div>
+    `;
+  });
+
+  document.getElementById("users").innerHTML = html;
+}
+
+async function updateBalance(email) {
+  const value = document.getElementById(email).value;
+
+  await fetch("/admin/update", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email,
+      balance: value
+    })
+  });
+
+  alert("Updated");
+}

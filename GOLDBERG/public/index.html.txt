@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Goldberg Corporations</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Goldberg Corporations Investment</h1>
+
+<h2>Create Account</h2>
+<input id="regEmail" placeholder="Email">
+<input id="regPass" placeholder="Password">
+<button onclick="register()">Register</button>
+
+<h2>Login</h2>
+<input id="logEmail" placeholder="Email">
+<input id="logPass" placeholder="Password">
+<button onclick="login()">Login</button>
+
+<br><br>
+<a href="admin.html">Admin Panel</a>
+
+<script src="script.js"></script>
+</body>
+</html>
